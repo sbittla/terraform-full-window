@@ -1,0 +1,71 @@
+# AWS Configuration
+aws_region  = "us-east-1"
+environment = "production"
+project_name = "microservices-platform"
+
+# Domain Configuration
+domain_name = "example.com"  # CHANGE THIS to your domain
+
+# VPC Configuration
+vpc_cidr = "10.0.0.0/16"
+availability_zones_count = 3
+
+# EKS Configuration
+eks_cluster_version = "1.28"
+eks_node_instance_types = ["t3.large", "t3.xlarge"]
+eks_node_desired_size = 3
+eks_node_min_size = 3
+eks_node_max_size = 20
+
+# RDS Configuration
+rds_instance_class = "db.r5.large"
+rds_allocated_storage = 100
+rds_max_allocated_storage = 500
+rds_backup_retention_period = 7
+rds_master_username = "dbadmin"
+
+# DocumentDB Configuration
+docdb_instance_class = "db.r5.large"
+docdb_instance_count = 3
+docdb_master_username = "docdbadmin"
+
+# MSK (Kafka) Configuration
+msk_instance_type = "kafka.m5.large"
+msk_broker_count = 3
+msk_kafka_version = "3.5.1"
+msk_ebs_volume_size = 100
+
+# CloudFront Configuration
+cloudfront_price_class = "PriceClass_All"
+cloudfront_min_ttl = 0
+cloudfront_default_ttl = 3600
+cloudfront_max_ttl = 86400
+
+# WAF Configuration
+waf_rate_limit = 2000
+
+# Microservices Configuration
+microservices_namespace = "microservices"
+microservices_replicas = 3
+
+# Observability Configuration
+prometheus_retention_days = 15
+elasticsearch_retention_days = 7
+
+# Feature Flags
+enable_shield_advanced = false  # Additional cost
+enable_waf = true
+enable_cloudfront = true
+enable_istio = true
+enable_observability_stack = true
+enable_vault = true
+enable_opa = true
+enable_kyverno = true
+enable_kubecost = true
+
+# Additional Tags
+tags = {
+  Department = "Engineering"
+  CostCenter = "Platform"
+  Compliance = "SOC2"
+}

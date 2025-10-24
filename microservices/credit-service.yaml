@@ -1,0 +1,65 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: credit-service
+  namespace: microservices
+  labels:
+    app: credit-service
+spec:
+  type: ClusterIP
+  ports:
+  - port: 8080
+    targetPort: 8080
+    name: http
+  - port: 9090
+    targetPort: 9090
+    name: metrics
+  selector:
+    app: credit-service
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: credit-service
+  namespace: microservices
+  labels:
+    app: credit-service
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: credit-service
+  template:
+    metadata:
+      labels:
+        app: credit-service
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "9090"
+    spec:
+      containers:
+      - name: credit-service
+        image: ghcr.io/grpc-ecosystem/grpc-health-probe-example:latest
+        ports:
+        - containerPort: 8080
+        - containerPort: 9090
+        env:
+        - name: SERVICE_NAME
+          value: "credit-service"
+        - name: DB_HOST
+          valueFrom:
+            secretKeyRef:
+              name: rds-credentials
+              key: host
+        - name: DB_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: rds-credentials
+              key: password
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+          limits:
+            cpu: 500m
+            memory: 512Mi

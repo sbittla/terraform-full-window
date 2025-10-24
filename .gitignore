@@ -1,0 +1,50 @@
+# Terraform files
+*.tfstate
+*.tfstate.*
+*.tfplan
+.terraform/
+.terraform.lock.hcl
+
+# Terraform variables
+terraform.tfvars
+*.auto.tfvars
+
+# Crash log files
+crash.log
+
+# Sensitive files
+*.pem
+*.key
+*.crt
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Backup files
+*.bak
+*.backup
+
+# Temporary files
+/tmp/
+*.tmp
+
+# Log files
+*.log
+
+# Kubernetes configs
+kubeconfig*
+*-kubeconfig
+
+# Scripts output
+/scripts/*.out
+
+# Downloaded certificates
+/tmp/global-bundle.pem
